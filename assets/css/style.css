@@ -560,11 +560,24 @@ main {
 }
 
 .navbar-list {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   align-items: center;
   padding: 0 10px;
+}
+
+/* living background of drifting code glyphs; draws only, never takes input */
+.navbar-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .navbar-link {
