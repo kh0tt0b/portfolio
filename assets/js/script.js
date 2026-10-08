@@ -772,3 +772,141 @@ shotsModalContainer.addEventListener("touchend", function (e) {
   // clicking anywhere in the body focuses the input, like a real terminal
   body.addEventListener("click", () => input.focus());
 })();
+
+
+
+// ------------------------------------------------------------------
+// living navbar — code glyphs that drift, flee the cursor and burst on click
+// ------------------------------------------------------------------
+
+(function () {
+  const nav = document.querySelector(".navbar");
+  if (!nav) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const canvas = document.createElement("canvas");
+  canvas.className = "navbar-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  nav.insertBefore(canvas, nav.firstChild);
+  const ctx = canvas.getContext("2d");
+
+  const GLYPHS = ["{ }", "</>", "01", "=>", "( )", "[ ]", ";", "#", "fn", "&&", "0x", "//", "!=", "++"];
+  const BURST = ["{", "}", "<", ">", "/", ";", "0", "1", "=", "*", "#"];
+
+  let w = 0, h = 0, dpr = 1;
+  let accent = "#f2a63c";
+  let mouse = { x: -999, y: -999, on: false };
+  let parts = [];
+  let bursts = [];
+  let raf = 0;
+  let visible = true;
+
+  const rnd = (a, b) => a + Math.random() * (b - a);
+
+  function readAccent() {
+    const v = getComputedStyle(document.documentElement).getPropertyValue("--orange-yellow-crayola").trim();
+    if (v) accent = v;
+  }
+
+  function spawn(i) {
+    return {
+      g: GLYPHS[(Math.random() * GLYPHS.length) | 0],
+      x: rnd(0, w), y: rnd(0, h),
+      vx: rnd(-0.12, 0.12), vy: rnd(-0.06, 0.06),
+      s: rnd(9, 13), a: rnd(0.12, 0.3), push: 0,
+    };
+  }
+
+  function resize() {
+    const r = nav.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = Math.max(1, r.width); h = Math.max(1, r.height);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const want = Math.max(10, Math.min(30, Math.round((w * h) / 520)));
+    while (parts.length < want) parts.push(spawn());
+    parts.length = want;
+  }
+
+  function frame() {
+    raf = 0;
+    ctx.clearRect(0, 0, w, h);
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "center";
+
+    for (const p of parts) {
+      // flee the cursor
+      if (mouse.on) {
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const d2 = dx * dx + dy * dy, R = 64;
+        if (d2 < R * R && d2 > 0.01) {
+          const d = Math.sqrt(d2), f = (1 - d / R) * 1.5;
+          p.vx += (dx / d) * f * 0.35;
+          p.vy += (dy / d) * f * 0.35;
+          p.push = Math.min(1, p.push + 0.18);
+        }
+      }
+      p.push *= 0.93;
+      p.vx *= 0.97; p.vy *= 0.97;
+      // keep a gentle ambient drift so nothing ever stops
+      p.vx += rnd(-0.004, 0.004) + 0.0015;
+      p.vy += rnd(-0.003, 0.003);
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -20) p.x = w + 20; else if (p.x > w + 20) p.x = -20;
+      if (p.y < -10) p.y = h + 10; else if (p.y > h + 10) p.y = -10;
+
+      ctx.globalAlpha = Math.min(0.95, p.a + p.push * 0.7);
+      ctx.fillStyle = accent;
+      ctx.font = p.s + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.fillText(p.g, p.x, p.y);
+    }
+
+    // click bursts
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      const b = bursts[i];
+      b.x += b.vx; b.y += b.vy; b.vx *= 0.95; b.vy *= 0.95; b.life -= 0.022;
+      if (b.life <= 0) { bursts.splice(i, 1); continue; }
+      ctx.globalAlpha = b.life;
+      ctx.fillStyle = accent;
+      ctx.font = "bold " + b.s + "px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+      ctx.fillText(b.g, b.x, b.y);
+    }
+    ctx.globalAlpha = 1;
+
+    if (visible && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+
+  function start() { if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame); }
+
+  function localPoint(e) {
+    const r = nav.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  nav.addEventListener("pointermove", (e) => {
+    const p = localPoint(e); mouse.x = p.x; mouse.y = p.y; mouse.on = true;
+  }, { passive: true });
+  nav.addEventListener("pointerleave", () => { mouse.on = false; }, { passive: true });
+  nav.addEventListener("pointerdown", (e) => {
+    const p = localPoint(e);
+    for (let i = 0; i < 12; i++) {
+      const ang = (i / 12) * Math.PI * 2 + rnd(-0.2, 0.2), sp = rnd(1.2, 3.2);
+      bursts.push({
+        g: BURST[(Math.random() * BURST.length) | 0],
+        x: p.x, y: p.y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+        s: rnd(11, 16), life: 1,
+      });
+    }
+    start();
+  }, { passive: true });
+
+  new ResizeObserver(resize).observe(nav);
+  new IntersectionObserver((en) => { visible = en[0].isIntersecting; start(); }).observe(nav);
+  document.addEventListener("visibilitychange", start);
+  new MutationObserver(readAccent).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  readAccent();
+  resize();
+  start();
+})();
