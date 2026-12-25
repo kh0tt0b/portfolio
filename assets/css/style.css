@@ -2417,3 +2417,8 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 .project-list .project-img { height: auto; aspect-ratio: 4 / 3; }
 .project-list .project-img img { object-position: center; }
+
+@media (min-width: 580px) and (max-width: 1249px) {
+  .sidebar { max-height: 226px; }
+  .sidebar.active { max-height: 720px; }
+}
