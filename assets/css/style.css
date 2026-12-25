@@ -1026,7 +1026,7 @@ main {
 }
 
 .term-line-cmd { color: hsl(0, 0%, 100%); }
-.term-line-cmd::before { content: "khattab@meroe:~$ "; color: var(--term-green); }
+.term-line-cmd::before { content: "khattab@khatwa:~$ "; color: var(--term-green); }
 .term-line-out { color: hsla(0, 0%, 100%, 0.72); }
 .term-line-accent { color: hsl(38, 96%, 66%); }
 .term-line-err { color: hsl(6, 78%, 66%); }
