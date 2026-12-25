@@ -616,7 +616,7 @@ shotsModalContainer.addEventListener("touchend", function (e) {
       case "about":
         printLines(
           [
-            "Khattab Afifi — founder of Meroe Systems, a small software studio in Kigali, Rwanda.",
+            "Khattab Afifi — founder of Khatwa Code, a small software studio in Kigali, Rwanda.",
             "Full-stack: fintech, e-commerce and point-of-sale systems, web and mobile.",
             "Type 'open about' to read the full page.",
           ],
@@ -717,7 +717,7 @@ shotsModalContainer.addEventListener("touchend", function (e) {
     body.innerHTML = "";
     printLines(
       [
-        "Meroe Systems terminal v1.0",
+        "Khatwa Code terminal v1.0",
         "Type 'help' to see what this does.",
         "",
       ],
