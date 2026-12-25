@@ -1051,20 +1051,6 @@ main {
   letter-spacing: 0.02em;
 }
 
-.shots-source {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: var(--fs-7);
-  color: var(--accent-text);
-  background: var(--jet);
-  padding: 7px 14px;
-  border-radius: 0;
-  transition: var(--transition-1);
-}
-
-.shots-source:hover { background: var(--orange-yellow-crayola); color: var(--on-accent); }
-
 .shots-viewport {
   display: flex;
   align-items: center;
@@ -2422,3 +2408,5 @@ textarea.form-input::-webkit-resizer { display: none; }
   .sidebar { max-height: 226px; }
   .sidebar.active { max-height: 720px; }
 }
+
+.shots-caption { color: #d9d6d3; }

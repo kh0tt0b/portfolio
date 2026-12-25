@@ -256,7 +256,6 @@ for (let i = 0; i < navigationLinks.length; i++) {
 const GALLERIES = {
   amisam: {
     title: "AMISAM — Savings & Microfinance Platform",
-    source: "https://github.com/kh0tt0b/amisam",
     blurb:
       "A savings-group platform for a Rwandan cooperative: members pay in, the group lends and runs a monthly lottery, and every franc is accounted for. A web console for the administrators and a React Native app for members, both talking to one REST API. Money in and out goes through MTN Mobile Money with the group's admin fee taken automatically; KYC, disbursements, claims and a full audit trail are built in.",
     stack: ["Laravel", "REST API", "React Native", "MySQL", "MTN MoMo", "KYC"],
@@ -275,7 +274,6 @@ const GALLERIES = {
   },
   "restaurant-pos": {
     title: "Restaurant POS — Service Geometry",
-    source: "https://github.com/kh0tt0b/restaurant-pos",
     blurb:
       "A tablet-first point of sale for a full-service restaurant — dine-in, takeaway and delivery — that keeps working with the wi-fi off and syncs when it returns. Orders sent to the kitchen appear there live over SSE; every total is calculated on the server, never the client; staff sign in with a name and a 4-digit PIN and see only what their role allows. One codebase ships as a web app and as an offline desktop build.",
     stack: ["Node 24", "TypeScript", "node:sqlite", "React", "Vite", "SSE", "Offline-first"],
@@ -290,7 +288,6 @@ const GALLERIES = {
   },
   soko: {
     title: "SOKO — Multi-Vendor Marketplace",
-    source: "https://github.com/kh0tt0b/soko-marketplace-20260707",
     blurb:
       "A multi-vendor marketplace as a monorepo: a NestJS API, a React storefront and a Flutter app that all share one set of Zod contracts, so the same validation runs on the server, the web and the phone. Auth, a vendor catalogue, an admin review queue and real-time updates over WebSockets, all wired together with Docker Compose behind an Nginx proxy.",
     stack: ["NestJS", "Prisma", "PostgreSQL", "Redis", "React 19", "Flutter", "WebSockets", "Docker"],
@@ -307,7 +304,6 @@ const GALLERIES = {
   },
   sijil: {
     title: "Sijil — Offline POS & Billing",
-    source: "https://github.com/kh0tt0b/sijil",
     blurb:
       "An offline-first POS and billing app for a small retail shop — barcode scanning, Bluetooth thermal receipts, and a stock ledger that can explain every count because totals are rebuilt from dated movements rather than stored. Money is integer maths at three decimal places, never floating point. Ships as two editions from one codebase: a single-till build with no network permission at all, and a multi-till build that syncs through a small Node server on the shop's own laptop. English and Arabic, right-to-left.",
     stack: ["Flutter", "Dart", "flutter_bloc", "Hive", "go_router", "mobile_scanner", "ESC/POS", "Node"],
@@ -320,7 +316,6 @@ const GALLERIES = {
   },
   "rwanda-id-scanner": {
     title: "Rwanda ID Scanner",
-    source: "https://github.com/kh0tt0b/rwanda-id-scanner",
     blurb:
       "Reads the Rwandan national ID with a phone camera and pushes the fields into whatever system is registering people. There is no public spec for the card, so the app was built around discovery: a raw-dump view that shows any barcode's bytes verbatim, a decoder for the PDF417 that a real card turned out to carry, an on-device OCR path for the machine-readable zone, and a plug-in slot for new formats. Nothing is uploaded — OCR runs on the device, in line with Rwanda's data-protection law.",
     stack: ["Flutter", "mobile_scanner", "ML Kit OCR", "PDF417", "ICAO MRZ", "On-device"],
@@ -337,7 +332,6 @@ const shotsModalContainer = document.querySelector("[data-shots-modal-container]
 const shotsOverlay = document.querySelector("[data-shots-overlay]");
 const shotsCloseBtn = document.querySelector("[data-shots-close-btn]");
 const shotsTitle = document.querySelector("[data-shots-title]");
-const shotsSource = document.querySelector("[data-shots-source]");
 const shotsImg = document.querySelector("[data-shots-img]");
 const shotsCaption = document.querySelector("[data-shots-caption]");
 const shotsThumbs = document.querySelector("[data-shots-thumbs]");
@@ -357,7 +351,6 @@ function shotsOpen(galleryKey) {
   currentShots = gallery.shots;
   currentIndex = 0;
   shotsTitle.innerHTML = gallery.title;
-  shotsSource.href = gallery.source;
   shotsThumbs.innerHTML = "";
   gallery.shots.forEach((shot, i) => {
     const btn = document.createElement("button");
@@ -658,7 +651,6 @@ shotsModalContainer.addEventListener("touchend", function (e) {
           [
             "Email:    khattabafas@gmail.com",
             "Phone:    +250 795-461-456",
-            "GitHub:   github.com/kh0tt0b",
             "LinkedIn: linkedin.com/in/khattab-mohamed-8b2550388",
             "Type 'open contact' to use the contact form.",
           ],
