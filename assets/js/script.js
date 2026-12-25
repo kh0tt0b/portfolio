@@ -794,7 +794,7 @@ shotsModalContainer.addEventListener("touchend", function (e) {
   const BURST = ["{", "}", "<", ">", "/", ";", "0", "1", "=", "*", "#"];
 
   let w = 0, h = 0, dpr = 1;
-  let accent = "#f2a63c";
+  let accent = "#FF5A1F";
   let mouse = { x: -999, y: -999, on: false };
   let parts = [];
   let bursts = [];
