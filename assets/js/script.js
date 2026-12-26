@@ -278,12 +278,12 @@ const GALLERIES = {
       "A tablet-first point of sale for a full-service restaurant — dine-in, takeaway and delivery — that keeps working with the wi-fi off and syncs when it returns. Orders sent to the kitchen appear there live over SSE; every total is calculated on the server, never the client; staff sign in with a name and a 4-digit PIN and see only what their role allows. One codebase ships as a web app and as an offline desktop build.",
     stack: ["Node 24", "TypeScript", "node:sqlite", "React", "Vite", "SSE", "Offline-first"],
     shots: [
-      ["pos-floor-plan.webp", "Floor plan — four table states at a glance: free, in service, bill asked, running late"],
-      ["pos-order-ticket.webp", "Order — menu, live ticket and a kitchen-state chip; every total comes from the server"],
-      ["pos-kitchen-pass.webp", "Kitchen pass — pushed over SSE, big type, no prices, and an undo strip for a wrong bump"],
-      ["pos-payment-bills.webp", "Payment — open bills coloured by where the food is: blue in the kitchen, yellow up and waiting"],
-      ["pos-dashboard.webp", "Reporting — sales by hour, top items, tender split, all from the live database"],
-      ["pos-sign-in.webp", "Staff sign-in — pick a name, then a 4-digit PIN; role decides what the till will show"],
+      ["pos-light-floor.webp", "Floor plan — four table states at a glance: free, in service, bill asked, running late"],
+      ["pos-light-order.webp", "Order — menu, live ticket and a kitchen-state chip; every total comes from the server"],
+      ["pos-light-kitchen.webp", "Kitchen — orders arrive live, and late tickets turn amber, then red"],
+      ["pos-light-payment.webp", "Payment — cash, card or mobile wallet, or put it on the customer's tab"],
+      ["pos-light-reports.webp", "Reporting — sales by hour, top items, tender split, all from the live database"],
+      ["pos-light-sign-in.webp", "Staff sign-in — pick a name, then a 4-digit PIN; role decides what the till will show"],
     ],
   },
   soko: {
