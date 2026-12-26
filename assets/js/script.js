@@ -305,13 +305,14 @@ const GALLERIES = {
   sijil: {
     title: "Sijil — Offline POS & Billing",
     blurb:
-      "An offline-first POS and billing app for a small retail shop — barcode scanning, Bluetooth thermal receipts, and a stock ledger that can explain every count because totals are rebuilt from dated movements rather than stored. Money is integer maths at three decimal places, never floating point. Ships as two editions from one codebase: a single-till build with no network permission at all, and a multi-till build that syncs through a small Node server on the shop's own laptop. English and Arabic, right-to-left.",
+      "A point-of-sale and ledger app for small shops. Selling works without an internet connection: scan a barcode, search by name or say the sale out loud, then take cash, a transfer or credit. It keeps the customer credit book, suppliers, stock and the cash drawer in one place, prints Bluetooth thermal receipts, and can sync several tills. Money is integer maths, never floating point, and stock is rebuilt from dated movements so every count can be explained. English and Arabic, right-to-left. Currently in closed testing on Google Play.",
     stack: ["Flutter", "Dart", "flutter_bloc", "Hive", "go_router", "mobile_scanner", "ESC/POS", "Node"],
     shots: [
-      ["sijil-mobile-checkout.webp", "Checkout — camera barcode scan with live cart panel, real shop data"],
-      ["sijil-mobile-products.webp", "Product Management — stock, prices and units, scan-to-find by barcode"],
-      ["sijil-mobile-sales-history.webp", "Sales History — daily takings by payment method, per-receipt breakdown"],
-      ["sijil-mobile-settings.webp", "Settings — products, shop details, sales history and scan behaviour"],
+      ["sijil-ar-sale.webp", "New sale — scan, search by name or sell by voice (demo data)"],
+      ["sijil-ar-payment.webp", "Payment — cash, bank transfer, wallets or credit (demo data)"],
+      ["sijil-ar-sales-history.webp", "Sales history — daily total by payment method (demo data)"],
+      ["sijil-ar-customers.webp", "Customer credit book — who owes what (demo data)"],
+      ["sijil-ar-settings.webp", "Settings — shop details, backup and sync (demo data)"],
     ],
   },
   "rwanda-id-scanner": {
