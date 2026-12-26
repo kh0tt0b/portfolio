@@ -2410,3 +2410,6 @@ textarea.form-input::-webkit-resizer { display: none; }
 }
 
 .shots-caption { color: #d9d6d3; }
+
+/* an odd last service fills its row */
+.service-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
