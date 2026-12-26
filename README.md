@@ -1,6 +1,6 @@
 # Khattab Afifi — Portfolio
 
-Live site: **https://kh0tt0b.github.io/portfolio/**
+Live site: **https://khatwacode.net/**
 
 A personal portfolio website built with HTML, CSS, and JavaScript. Showcases full-stack web development, API/backend development, mobile apps, and data analysis work.
 
