@@ -653,6 +653,7 @@ shotsModalContainer.addEventListener("touchend", function (e) {
             "Email:    khattabafas@gmail.com",
             "Phone:    +250 795-461-456",
             "LinkedIn: linkedin.com/in/khattab-mohamed-8b2550388",
+            "Social:   @khatwacode on Facebook, Instagram, TikTok and X",
             "Type 'open contact' to use the contact form.",
           ],
           "term-line-out"
