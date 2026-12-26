@@ -5,8 +5,8 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Khattab Afifi — Khatwa Code</title>
-  <meta name="description" content="Khatwa Code is a small software studio building fintech, e-commerce and point-of-sale systems, and managing social media for businesses. Founded by Khattab Afifi.">
+  <title>Khatwa Code خطوة كود | Apps, Websites &amp; POS Systems, Kigali</title>
+  <meta name="description" content="Khatwa Code (خطوة كود) builds mobile apps, websites and restaurant POS systems in Kigali, Rwanda, and manages social media for businesses. Founded by Khattab Afifi.">
   <meta name="theme-color" content="#141414">
   <link rel="canonical" href="https://khatwacode.net/">
 
@@ -15,15 +15,15 @@
   -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Khatwa Code">
-  <meta property="og:title" content="Khattab Afifi — Khatwa Code">
-  <meta property="og:description" content="A small software studio building business systems and managing social media for businesses. Founded by Khattab Afifi, Kigali.">
+  <meta property="og:title" content="Khatwa Code خطوة كود | Apps, Websites &amp; POS Systems, Kigali">
+  <meta property="og:description" content="Khatwa Code (خطوة كود) builds mobile apps, websites and restaurant POS systems in Kigali, Rwanda, and manages social media for businesses. Founded by Khattab Afifi.">
   <meta property="og:url" content="https://khatwacode.net/">
   <meta property="og:image" content="https://khatwacode.net/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Khattab Afifi — Khatwa Code">
-  <meta name="twitter:description" content="A small software studio building fintech, e-commerce and point-of-sale systems.">
+  <meta name="twitter:title" content="Khatwa Code خطوة كود | Apps, Websites &amp; POS Systems, Kigali">
+  <meta name="twitter:description" content="Khatwa Code (خطوة كود) builds mobile apps, websites and restaurant POS systems in Kigali, Rwanda, and manages social media for businesses. Founded by Khattab Afifi.">
   <meta name="twitter:image" content="https://khatwacode.net/assets/images/og-image.png">
 
   <!--
@@ -65,18 +65,87 @@
     - structured data
   -->
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Khattab Afifi",
-    "url": "https://khatwacode.net/",
-    "image": "https://khatwacode.net/assets/images/og-image.png",
-    "jobTitle": "Founder & Lead Engineer",
-    "worksFor": {
-      "@type": "Organization",
-      "name": "Khatwa Code",
-      "description": "A small software studio building fintech, e-commerce and point-of-sale systems.",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://khatwacode.net/#website",
       "url": "https://khatwacode.net/",
+      "name": "Khatwa Code",
+      "alternateName": [
+        "خطوة كود",
+        "khatwacode",
+        "khatwacode.net"
+      ],
+      "publisher": {
+        "@id": "https://khatwacode.net/#organization"
+      }
+    },
+    {
+      "@type": [
+        "Organization",
+        "ProfessionalService"
+      ],
+      "@id": "https://khatwacode.net/#organization",
+      "name": "Khatwa Code",
+      "alternateName": "خطوة كود",
+      "url": "https://khatwacode.net/",
+      "logo": "https://khatwacode.net/assets/images/icon-512.png",
+      "image": "https://khatwacode.net/assets/images/og-image.png",
+      "description": "Software studio in Kigali building mobile apps, websites and point-of-sale systems, and managing social media for businesses.",
+      "founder": {
+        "@id": "https://khatwacode.net/#khattab"
+      },
+      "email": "khattabafas@gmail.com",
+      "telephone": "+250795461456",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Kigali",
+        "addressCountry": "RW"
+      },
+      "areaServed": "RW",
+      "knowsLanguage": [
+        "en",
+        "ar"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Mobile app development"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Website development"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Restaurant POS systems"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "API and backend development"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Social media management"
+          }
+        }
+      ],
       "sameAs": [
         "https://www.facebook.com/1568695159658510",
         "https://www.instagram.com/khatwacode/",
@@ -84,17 +153,20 @@
         "https://x.com/khatwacode"
       ]
     },
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Kigali",
-      "addressCountry": "RW"
-    },
-    "email": "mailto:khattabafas@gmail.com",
-    "knowsAbout": ["Full-stack development", "Fintech", "Point-of-sale systems", "Flutter", "Laravel", "NestJS", "Node.js", "Mobile money integration"],
-    "sameAs": [
-      "https://www.linkedin.com/in/khattab-mohamed-8b2550388/"
-    ]
-  }
+    {
+      "@type": "Person",
+      "@id": "https://khatwacode.net/#khattab",
+      "name": "Khattab Afifi",
+      "jobTitle": "Founder & Lead Engineer",
+      "worksFor": {
+        "@id": "https://khatwacode.net/#organization"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/khattab-mohamed-8b2550388/"
+      ]
+    }
+  ]
+}
   </script>
 </head>
 
