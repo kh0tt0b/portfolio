@@ -2413,3 +2413,20 @@ textarea.form-input::-webkit-resizer { display: none; }
 
 /* an odd last service fills its row */
 .service-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* account links stay visible without opening the contacts */
+.social-list { flex-wrap: wrap; gap: 4px; padding: 0; margin-top: 12px; }
+.social-item .social-link { display: grid; place-items: center; width: 44px; height: 44px; font-size: 22px; }
+@media (max-width: 1249px) {
+  .sidebar { max-height: 246px; }
+  .sidebar.active { max-height: 680px; }
+}
+@media (min-width: 580px) and (max-width: 1249px) {
+  .sidebar { max-height: 286px; }
+  .sidebar.active { max-height: 780px; }
+}
+@media (min-width: 1250px) {
+  .sidebar { display: flex; flex-direction: column; max-height: max-content; }
+  .social-list { order: 1; gap: 0; margin-top: 0; }
+  .social-item .social-link { width: 34px; height: 34px; font-size: 18px; }
+}
