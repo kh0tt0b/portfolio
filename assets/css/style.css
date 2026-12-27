@@ -2430,3 +2430,8 @@ textarea.form-input::-webkit-resizer { display: none; }
   .social-list { order: 1; gap: 0; margin-top: 0; }
   .social-item .social-link { width: 34px; height: 34px; font-size: 18px; }
 }
+
+/* keep five links and both icons on one row on narrow phones */
+@media (max-width: 385px) {
+  .navbar-link { padding-inline: 4px; }
+}
