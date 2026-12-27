@@ -2435,3 +2435,17 @@ textarea.form-input::-webkit-resizer { display: none; }
 @media (max-width: 385px) {
   .navbar-link { padding-inline: 4px; }
 }
+
+/* link to the Arabic page */
+.lang-link {
+  margin-inline-start: auto;
+  padding: 8px 12px;
+  border: 1px solid var(--jet);
+  color: var(--accent-text);
+  font-size: var(--fs-6);
+}
+.lang-link:hover { border-color: var(--accent-text); }
+@media (min-width: 1250px) {
+  .brand { flex-wrap: wrap; }
+  .lang-link { flex: 1 0 100%; text-align: center; }
+}

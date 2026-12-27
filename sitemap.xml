@@ -2,8 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://khatwacode.net/</loc>
-    <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://khatwacode.net/ar/</loc>
+    <lastmod>2026-12-27</lastmod>
+  </url>
+  <url>
+    <loc>https://khatwacode.net/pricing.html</loc>
+    <lastmod>2026-12-27</lastmod>
   </url>
 </urlset>
