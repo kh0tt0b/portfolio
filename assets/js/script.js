@@ -904,3 +904,12 @@ shotsModalContainer.addEventListener("touchend", function (e) {
   resize();
   start();
 })();
+
+// open the tab named in the address, e.g. ./#contact from the pricing page
+(function () {
+  const page = location.hash.slice(1).toLowerCase();
+  const link = [...navigationLinks].find((l) => l.textContent.trim().toLowerCase() === page);
+  if (!link) return;
+  link.click();
+  history.replaceState(null, "", location.pathname + location.search);
+})();
