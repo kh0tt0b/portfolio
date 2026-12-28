@@ -908,15 +908,7 @@ main {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: hsl(140, 70%, 55%);
-  box-shadow: 0 0 0 0 hsla(140, 70%, 55%, 0.6);
-  animation: terminal-pulse 2.2s ease-out infinite;
-}
-
-@keyframes terminal-pulse {
-  0% { box-shadow: 0 0 0 0 hsla(140, 70%, 55%, 0.55); }
-  70% { box-shadow: 0 0 0 6px hsla(140, 70%, 55%, 0); }
-  100% { box-shadow: 0 0 0 0 hsla(140, 70%, 55%, 0); }
+  background: #FF5A1F;
 }
 
 .terminal-window {
@@ -2448,4 +2440,11 @@ textarea.form-input::-webkit-resizer { display: none; }
 @media (min-width: 1250px) {
   .brand { flex-wrap: wrap; }
   .lang-link { flex: 1 0 100%; text-align: center; }
+}
+
+/* readability */
+p { text-wrap: pretty; }
+.about-text p { max-width: 68ch; }
+@media (min-width: 1250px) {
+  .contact-info .contact-link[href^="mailto:"] { font-size: 12.5px; letter-spacing: -0.02em; white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
 }
