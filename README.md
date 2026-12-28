@@ -1,21 +1,15 @@
-# Khattab Afifi — Portfolio
+# Khatwa Code website
 
-Live site: **https://khatwacode.net/**
+Live: **https://khatwacode.net/**
 
-A personal portfolio website built with HTML, CSS, and JavaScript. Showcases full-stack web development, API/backend development, mobile apps, and data analysis work.
+Static HTML, CSS and JavaScript. English at the root, Arabic under `ar/`.
 
-## Projects Featured
+- `index.html`: home (services, work, steps, FAQ, contact)
+- `pricing.html`: prices in RWF and the estimator
+- `about.html`: Khattab Afifi, experience and CV
+- `restaurant-pos/`: the restaurant POS
+- `assets/site.css`, `assets/site.js`: shared by every page. Raise `?v=` in the pages when they change.
 
-- **AMISAM** — Savings & microfinance management system (Laravel 11, React 18, React Native, PostgreSQL, Redis, Docker). MTN MoMo payments, secure lottery draws, reporting and analytics.
-- **SOKO Marketplace** — Full-stack marketplace monorepo (NestJS, Prisma, React 19, Flutter, PostgreSQL, Redis, Docker).
-- **Restaurant POS** — Tablet-first point of sale for dine-in, takeaway and delivery (Node 24, TypeScript, node:sqlite, React, Electron). Offline-first sync, live kitchen display over SSE, role-based permissions, thermal receipt printing, zero runtime dependencies.
+Run locally: `python3 -m http.server 8000`
 
-## Local Development
-
-```bash
-# Serve the site locally
-python -m http.server 8000
-# then open http://localhost:8000
-```
-
-Built with the vCard template (MIT) by [codewithsadee](https://github.com/codewithsadee/vcard-personal-portfolio).
+The previous design is kept in the `old-site-2026-12` branch.
