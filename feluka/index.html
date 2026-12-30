@@ -51,7 +51,8 @@ button.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b8622a}
 .bar{height:10px;border-radius:5px;background:#f0dcc0;overflow:hidden}.bar i{display:block;height:100%;background:var(--clay)}
 .card a{color:var(--ink);font-size:15px;padding:6px}
 textarea{width:100%;font:16px/1.5 "Readex Pro",Tahoma,sans-serif;border:2px solid #e0c49c;border-radius:12px;padding:8px;background:#fff;color:var(--ink);-webkit-user-select:text;user-select:text}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.two button{background:#2a1230a6;color:#fff;font-size:15px;padding:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.two button{background:#2a1230a6;color:#fff;font-size:15px;padding:8px}.two .wide{grid-column:1/-1;min-height:44px}
+.songs{display:grid;gap:7px}.songs button{background:#f0dcc0;display:grid;text-align:start;padding:7px 16px;font-size:18px;line-height:1.35}.songs small{font-size:14px;font-weight:400}.songs [aria-pressed=true]{background:var(--sun);box-shadow:inset 0 0 0 3px var(--clay)}
 #from{font-weight:600;margin-top:4px}
 #place{position:fixed;inset:14% 0 auto;display:grid;justify-items:center;gap:4px;text-align:center;pointer-events:none;opacity:0;padding:0 16px}#place b{font:400 46px/1.15 Rakkas,Tahoma,serif;text-shadow:0 3px 14px #2a1230}#place span{font-weight:600;background:#2a1230b3;border-radius:10px;padding:4px 14px}
 #place.on{animation:pl 3.6s ease-out}@keyframes pl{0%{opacity:0;transform:translateY(-16px)}10%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0}}
@@ -59,6 +60,8 @@ textarea{width:100%;font:16px/1.5 "Readex Pro",Tahoma,sans-serif;border:2px soli
 #sb{display:grid;gap:12px}#sx{position:sticky;bottom:0;box-shadow:0 0 0 8px #fff6e6,0 18px 0 8px #fff6e6}.st div:last-child:nth-child(3n+1){grid-column:1/-1}.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.st div{border:2px dashed #d9bf98;border-radius:14px;padding:8px 5px;font-size:13px;line-height:1.35;color:#7a6250}.st svg{display:block;width:46px;height:42px;margin:0 auto 4px;fill:#d9c3a0}.st b{display:block;font-size:14px;line-height:1.3}.st .ok{border:2px solid var(--clay);color:var(--ink);background:#fff}.st .ok svg{fill:var(--clay)}
 #load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#e9794f}
 @media(max-height:700px){h1{font-size:72px}.card .n.big{font-size:68px}}
+@media(max-height:600px){h1{font-size:54px}#menu .top{margin-top:0}#menu .top p{font-size:16px}.dock{gap:9px}.sails button{height:62px}.sails canvas{width:32px;height:32px}button.go{min-height:58px}}
+@media(max-height:480px){h1{font-size:42px}#menu .top p:first-of-type{display:none}#menu .dock{max-width:620px;gap:7px}.two{grid-template-columns:1fr 1fr 1fr}.two .wide{grid-column:auto}button.go{min-height:50px}}
 @media(prefers-reduced-motion:reduce){#msg.on{animation-timing-function:steps(1)}}
 </style>
 </head>
@@ -66,7 +69,7 @@ textarea{width:100%;font:16px/1.5 "Readex Pro",Tahoma,sans-serif;border:2px soli
 <canvas id="c" aria-label="فلوكة ماشية في النيل"></canvas>
 <section class="lay" id="menu" hidden>
 <div class="top"><h1>فلوكة</h1><p>لمّ الفوانيس، وابعد عن الصخور والتماسيح.</p><p id="from"></p></div>
-<div class="dock"><div class="two"><button id="bm"></button><button id="bp"></button></div><div class="sails" id="sails" role="group" aria-label="اختار الشراع"></div><p id="need"></p><button class="go" id="play">يلا نبحر</button><p id="best"></p><a href="../ar/feluka.html" style="color:#fff;font-size:15px;padding:8px 12px">كيف تلعب</a></div>
+<div class="dock"><div class="two"><button id="bm"></button><button id="bp"></button><button id="bs" class="wide"></button></div><div class="sails" id="sails" role="group" aria-label="اختار الشراع"></div><p id="need"></p><button class="go" id="play">يلا نبحر</button><p id="best"></p><a href="../ar/feluka.html" style="color:#fff;font-size:15px;padding:8px 12px">كيف تلعب</a></div>
 </section>
 <section class="lay" id="hud" hidden><div><div class="n" id="pts">٠</div><span class="n" id="mul"></span></div><div class="side"><div class="lan"><i></i><span id="lan">٠</span></div><button class="ic" id="snd" aria-label="الصوت"></button></div></section>
 <div id="place" role="status"><b id="pn"></b><span id="pf"></span></div><div id="msg" role="status"></div><div id="tip" style="opacity:0">اسحب أصبعك يمين وشمال</div>
@@ -75,7 +78,7 @@ textarea{width:100%;font:16px/1.5 "Readex Pro",Tahoma,sans-serif;border:2px soli
 <div><p id="nx" style="font-size:15px;margin-bottom:6px"></p><div class="bar"><i id="nb"></i></div></div>
 <ul class="ms" id="oms"></ul>
 <button class="go" id="again">كمان مرة</button><button class="soft" id="copy">انسخ النتيجة واتحدّى أصحابك</button><div id="say" role="status"></div>
-<div><button class="soft" id="home">غيّر الشراع</button> <a href="https://khatwacode.net" target="_blank" rel="noopener">تابعنا: khatwacode.net</a></div></div></section>
+<div><button class="soft" id="home">غيّر الشراع أو الأغنية</button> <a href="https://khatwacode.net" target="_blank" rel="noopener">تابعنا: khatwacode.net</a></div></div></section>
 <section class="lay" id="pause" hidden style="justify-content:center;background:#2a123066"><div class="dock"><button class="go" id="resume">كمّل الرحلة</button></div></section>
 <section class="lay" id="sheet" hidden role="dialog" aria-labelledby="sh"><div class="card"><h2 id="sh"></h2><div id="sb"></div><button class="soft" id="sx">تمام</button></div></section>
 <div id="load"><h1>فلوكة</h1><p id="lt">بنجهّز في النيل…</p></div>
@@ -345,14 +348,46 @@ row.w++;if(row.w%17===0)winds.push((()=>{const m=new T.Mesh(windG,mat);m.positio
 const birds=[];{const g=mk(b=>b.tri(v3(0,0,-.35),v3(0,0,.35),v3(1.4,0,.1),'#fff',1));for(let i=0;i<9;i++){const o=new T.Group(),a=new T.Mesh(g,mat),c=new T.Mesh(g,mat);c.rotation.y=Math.PI;o.add(a,c);o.userData={a,c,x:(i%2?1:-1)*(Math.ceil(i/2))*1.7,z:Math.ceil(i/2)*1.6,p:i*.7};scene.add(o);birds.push(o)}}
 
 /* ---------- sound: plucked strings on a pentatonic scale ---------- */
-let ac,mute=store.get('mute',false),master,bank=[];
-const SC=[0,2,4,7,9,12,14,16,19,21,24],audio=()=>{try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();master=ac.createGain();master.gain.value=mute?0:.5;master.connect(ac.destination);
+let ac,mute=store.get('mute',false),master,mus,hiss,bank=[];
+const SC=[0,2,4,7,9,12,14,16,19,21,24],audio=()=>{try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();master=ac.createGain();master.gain.value=mute?0:.5;const cp=ac.createDynamicsCompressor();cp.threshold.value=-10;cp.ratio.value=6;master.connect(cp).connect(ac.destination);mus=ac.createGain();mus.gain.value=1.25;mus.connect(master);
+hiss=ac.createBuffer(1,ac.sampleRate*.4,ac.sampleRate);{const h=hiss.getChannelData(0);for(let i=0;i<h.length;i++)h[i]=Math.random()*2-1}
 bank=SC.map(s=>{const f=196*Math.pow(2,s/12),n=Math.round(ac.sampleRate/f),len=Math.floor(ac.sampleRate*1.3),b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*.8;for(let i=n;i<len;i++)d[i]=(d[i-n]+d[i-n+1])*.4975;for(let i=0;i<len;i++)d[i]*=1-i/len;return b});
 const nb=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=nb.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.97+(Math.random()*2-1)*.03;d[i]=l*3*Math.min(1,i/9000,(d.length-i)/9000)}const s=ac.createBufferSource();s.buffer=nb;s.loop=true;const g=ac.createGain();g.gain.value=.22;s.connect(g).connect(master);s.start()}ac.resume()}catch{}};
 const pluck=(i,v=.5,w=0)=>{if(!ac||!bank.length)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bank[clamp(i,0,10)];g.gain.value=v;s.connect(g).connect(master);s.start(ac.currentTime+w)};
-const drum=(f,v,w=0,d=.16)=>{if(!ac||!master)return;const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+w;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d)};
-const TUNE=[4,-1,5,4,2,-1,1,-1,2,-1,4,2,1,-1,0,-1,1,-1,2,4,5,-1,7,-1,5,4,2,-1,1,2,0,-1];let beat=0,bt=0;
-const music=dt=>{if(!ac||ac.state!=='running'||S.at==='over')return;bt-=dt;if(bt>0)return;bt+=S.at==='play'?.235:.3;const n=TUNE[beat%32];if(n>=0)pluck(n,.26);if(S.at==='play'){const k=beat%8;if(k===0||k===3)drum(105,.5);if(k===2||k===6)drum(260,.16,0,.07);if(k===5)drum(105,.3)}beat++};
+const skin=(f,v,t,d,to)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.5,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(to);o.start(t);o.stop(t+d)};
+const drum=(f,v,w=0,d=.16)=>{if(ac&&master)skin(f,v,ac.currentTime+w,d,master)};
+
+/* ---------- boat songs: our own tunes on Sudanese rhythms, on the same five notes as the lanterns ---------- */
+/* tunes, one sign per step: 0 to 9 and A go up the scale, z y x w v go down below 0, - holds the note, . is a rest
+   s: seconds per step, b: steps in a bar, f: order of the parts and who leads (f flute, t tanbur, b both), a: strings underneath
+   d: drum (D deep, T sharp, t soft), z: drum in the last bar of a part, c: claps when the flute is not alone */
+const SONGS=[
+{n:'هيلا هوب',k:'نوبي: طار وتصفيق',s:.225,b:8,f:'Af Bt Af Bt Cf Bb',a:'v..0.0.. y..3.3..',d:'D..TD.T.',z:'D.TTD.TT',c:'..x...x.',
+A:'5.567.65 6.53..34 5.567.65 3.45....',B:'8.876.7. 65.5.... 3.345.6. 5..5....',C:'8.987.87 6..6765. 3.5654.3 5.......'},
+{n:'طنبور الشمال',k:'دليب: طنبور وطار',s:.185,b:6,f:'At At Bt Ab Cf Bb',a:'z.4z.4 z.4z.4 y.3y.3 z.4z.4',d:'D.TDT.',z:'DTTDTT',c:'x..x..',
+A:'4.45.4 3.4... 4.45.6 5.4... 6.67.6 5.45.. 4.34.3 4.....',B:'7.76.5 6.5... 6.65.4 5.4... 4.45.6 7.65.4 3.43.5 4.....',C:'9.98.7 8.7... 7.78.6 7..... 6.65.4 5.6... 5.43.5 4.....'},
+{n:'زفّة المركب',k:'سيرة: دلوكة وتصفيق',s:.165,b:6,f:'Af Ab Bt Ab Cf Bb',a:'v.0v.0 y.3y.3',d:'DtTD.T',z:'TTTDTD',c:'x..x.x',
+A:'5.56.7 7.65.. 5.56.7 6..... 8.87.6 7.65.3 5.65.3 5.....',B:'3.33.5 6.65.. 6.66.7 8.7... 9.87.6 7.65.6 5.56.5 5.....',C:'A.A9.8 9.87.. 8.87.6 7.65.. 6.67.8 7.65.3 5.65.3 5.....'},
+{n:'رقصة الموج',k:'تُم تُم: خفيفة ورقّاصة',s:.14,b:8,f:'At Af Bt Bf Ab',a:'w..1.3.1 w..1.3.1 v..0.3.0 v..0.3.0 w..1.3.1 w..1.3.1 v..0.3.0 w..1.3.1',d:'D..TD.T.',z:'D.TTDTTT',c:'....x...',
+A:'6.66.7.6 5.6.4... 5.55.6.5 4.5.3... 3.45.4.5 6.7.6... 8.76.5.4 6.......',B:'9.98.7.8 9...8.7. 8.87.6.7 8...7.6. 7.76.5.6 7.6.5.4. 3.45.6.5 6.......'},
+{n:'ليل النيل',k:'هادية: ناي وعود',s:.29,b:8,f:'Af At Bf Ab',a:'z.2.4.2. z.2.4.2. y.3.5.3. v.0.3.5. v.3.5.3. w.1.4.1. y.1.3.1. z.2.4.2.',d:'D...t.t.',z:'D..tt.t.',c:'.',
+A:'7--65-6- 7------. 5--43-4- 5------. 8--76-7- 6--54-5- 3--45-43 4------.',B:'9--87-8- 7------. 8--76-5- 6------. 5--67-6- 5--43-4- 5--43-1- 4------.'},
+{n:'لحن فلوكة',k:'اللحن الأول بتاع اللعبة',s:.235,b:8,f:'At',a:'.',d:'D.tD.Dt.',c:'.',A:'4.542.1. 2.421.0. 1.245.7. 542.120.'},
+{n:'من غير موسيقى',k:'صوت الموية بس'}];
+SONGS.forEach(g=>{for(const k of'ABCa')if(g[k])g[k]=g[k].replace(/ /g,'');if(g.f)g.f=g.f.split(' ')});
+let song=clamp(store.get('song',0),0,SONGS.length-1),nx=0,sq=0;
+const deg=c=>c>='0'&&c<='9'?+c:c==='A'?10:c>='v'&&c<='z'?c.charCodeAt(0)-123:null;
+const str=(n,v,t,r=1)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=bank[n<0?n+5:n];s.playbackRate.value=n<0?r*.5:r;g.gain.value=v;s.connect(g).connect(mus);s.start(t)};
+const tan=(n,v,t)=>{str(n,v,t);str(n,v*.6,t+.014,1.004);if(n>4)str(n-5,v*.35,t+.006)};
+const flute=(n,v,t,d)=>{const f=196*2**(SC[n]/12),g=ac.createGain(),l=ac.createOscillator(),w=ac.createGain(),e=t+d+.06;l.frequency.value=5.3;w.gain.setValueAtTime(0,t);w.gain.linearRampToValueAtTime(16,t+Math.max(.2,d*.7));l.connect(w);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+Math.max(.04,d-.05));g.gain.linearRampToValueAtTime(0,e);
+for(const[k,a,y]of[[1,1,'triangle'],[2,.2,'sine']]){const o=ac.createOscillator(),q=ac.createGain();o.type=y;o.frequency.value=f*k;w.connect(o.detune);q.gain.value=a;o.connect(q).connect(g);o.start(t);o.stop(e)}l.start(t);l.stop(e);g.connect(mus)};
+const slap=(f,v,t,d,q=1)=>{const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=hiss;b.type='bandpass';b.frequency.value=f;b.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(b).connect(g).connect(mus);s.start(t,Math.random()*.2,d)};
+const music=()=>{const g=SONGS[song];if(!g.s||!ac||ac.state!=='running'||S.at==='over')return;const T=ac.currentTime;if(nx<T)nx=T+.05;
+for(;nx<T+.15;nx+=g.s,sq++){const L=g.A.length,[p,w]=g.f[Math.floor(sq/L)%g.f.length],i=sq%L,m=g[p],n=deg(m[i]),t=nx,q=.9+Math.random()*.2;
+if(n!==null){let h=1;while(m[i+h]==='-')h++;while(h<2&&m[i+h]==='.')h++;if(w!=='t')flute(n,.17*q,t,h*g.s*.96);if(w!=='f')tan(n,(w==='b'?.26:.36)*q,t)}
+const a=deg(g.a[i%g.a.length]);if(a!==null)str(a,.17*q,t);
+const d=g.z&&i>=L-g.b?g.z[i%g.b]:g.d[i%g.b];if(d==='D'){skin(210,.6*q,t,.2,mus);slap(600,.2,t,.03)}else if(d==='T'){slap(2300,.42*q,t,.07);skin(430,.16,t,.06,mus)}else if(d==='t')slap(2900,.16*q,t,.04);
+if(w!=='f'&&g.c[i%g.c.length]==='x')for(const j of[0,.012,.026])slap(1500,.34*q,t+j,j>.02?.11:.02,1.3)}};
 
 /* ---------- the run ---------- */
 const S={at:'menu',d:0,x:0,tx:0,v:9,pts:0,lan:0,ch:0,wind:0,t:0,dead:0,shake:0,ex:0};
@@ -387,11 +422,11 @@ $('oh').textContent=rec?'رقم قياسي جديد!':'الفلوكة رست';$(
 const nx=SAILS.find(s=>s[1]>total),pv=SAILS.filter(s=>s[1]>=0&&s[1]<=total).pop();$('nx').textContent=nx?`باقي ${num(nx[1]-total)} فانوس على الشراع ال${nx[0]}`:'فتحت كل الأشرعة!';$('nb').style.width=(nx?(total-pv[1])/(nx[1]-pv[1])*100:100)+'%';$('say').textContent='';ui();$('again').focus({preventScroll:true})};
 const sailUI=()=>{sailM.map=texs[sail];sailM.needsUpdate=true;$('sails').innerHTML=SAILS.map(([n,c],i)=>{const o=owned(i),l=c<0?'جواز':num(c);return `<button data-i="${i}" class="${o?'':'lock'}" aria-pressed="${i===sail}" aria-label="شراع ${n}${o?'':'، مقفول'}"><canvas width="76" height="76"></canvas>${o?n:l}</button>`}).join('');document.querySelectorAll('.sails canvas').forEach((c,i)=>c.getContext('2d').drawImage(paint(i,76),0,0))};
 const SND=['<path d="M4 9v6h4l5 4V5L8 9zM16 9q2 3 0 6M18.500 6.500q4 5.500 0 11"/>','<path d="M4 9v6h4l5 4V5L8 9zM16.500 9.500l5 5M21.500 9.500l-5 5"/>'];
-const ui=()=>{if(S.at!=='play')$('tip').style.opacity=0;$('menu').hidden=S.at!=='menu';$('hud').hidden=S.at!=='play'&&S.at!=='sink';$('over').hidden=S.at!=='over';$('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SND[+mute]}</svg>`;$('best').textContent=best?`أحسن نتيجة: ${num(best)}. نهر جديد كل يوم.`:'نهر جديد كل يوم، ونفسه لكل الناس.';$('from').textContent='رحلة اليوم من '+PL[first].n;$('bm').textContent=`مهمات اليوم ${num(doneN())}/${num(3)}`;$('bp').textContent=`جواز السفر ${num(seen.length)}/${num(NP9)}`;if(S.at==='menu')sailUI()};
+const ui=()=>{if(S.at!=='play')$('tip').style.opacity=0;$('menu').hidden=S.at!=='menu';$('hud').hidden=S.at!=='play'&&S.at!=='sink';$('over').hidden=S.at!=='over';$('snd').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${SND[+mute]}</svg>`;$('best').textContent=best?`أحسن نتيجة: ${num(best)}. نهر جديد كل يوم.`:'نهر جديد كل يوم، ونفسه لكل الناس.';$('from').textContent='رحلة اليوم من '+PL[first].n;$('bm').textContent=`مهمات اليوم ${num(doneN())}/${num(3)}`;$('bp').textContent=`جواز السفر ${num(seen.length)}/${num(NP9)}`;$('bs').textContent='الأغنية: '+SONGS[song].n;if(S.at==='menu')sailUI()};
 const setTxt=(i,t)=>{const e=$(i);if(e.textContent!==t)e.textContent=t};
 
 const M=new T.Matrix4(),hide=new T.Matrix4().makeScale(0,0,0);
-const step=dt=>{S.t+=dt;music(dt);
+const step=dt=>{S.t+=dt;music();
 if(S.at==='play'){S.v=(14+13*sm(0,2400,S.d))*(S.wind>0?1.7:1);S.d+=S.v*dt;S.pts+=S.v*dt;S.wind=Math.max(0,S.wind-dt);
 if(keys.l)S.tx-=17*dt;if(keys.r)S.tx+=17*dt;S.tx=clamp(S.tx,-W,W)}
 else if(S.at==='menu'){S.d+=6*dt;S.tx=Math.sin(S.t*.35)*2}
@@ -448,6 +483,8 @@ const ART=['M4 40V20q3-14 8 0v20zM18 40V14h4v26zM36 40V14h4v26zM12 30h34v3H12zM2
 const sheet=(t,h)=>{$('sh').textContent=t;$('sb').innerHTML=h;$('sheet').hidden=false;$('sx').focus({preventScroll:true})};
 $('sx').onclick=()=>{$('sheet').hidden=true};
 $('bm').onclick=()=>sheet('مهمات اليوم',`<ul class="ms">${msUI()}</ul><p>${doneN()===3?'تمّيتها كلها. بكرة في مهمات جديدة.':'تمّ التلاتة وشيل '+num(60)+' فانوس زيادة.'}</p>${streakNow()?`<p><b>${num(streakNow())}</b> ${streakNow()===1?'يوم':streakNow()<11?'أيام':'يوم'} ورا بعض تمّيت كل المهمات</p>`:''}`);
+$('bs').onclick=()=>{audio();sheet('أغاني المركب',`<div class="songs">${SONGS.map((g,i)=>`<button data-s="${i}" aria-pressed="${i===song}">${g.n}<small>${g.k}</small></button>`).join('')}</div>`)};
+$('sb').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;song=+b.dataset.s;store.set('song',song);nx=sq=0;if(mute)$('snd').click();audio();document.querySelectorAll('.songs button').forEach((x,i)=>x.setAttribute('aria-pressed',i===song));ui()};
 $('bp').onclick=()=>sheet('جواز السفر',`<div class="st">${PL.map((p,i)=>{const o=seen.includes(p.id),m=md(i-first,NP9)*RL;return `<div class="${o?'ok':''}"><svg viewBox="0 0 48 44" aria-hidden="true"><path d="${ART[p.id]}"/></svg><b>${p.n}</b><span>${o?p.f:m?'بعد '+num(m)+' متر الليلة':'أول محطة الليلة'}</span></div>`}).join('')}</div>`);
 
 /* ---------- loop, with quality that drops on slow phones ---------- */
